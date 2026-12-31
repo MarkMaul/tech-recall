@@ -28,20 +28,6 @@ svg.dg{width:100%;height:auto;display:block;max-height:280px}
 </style>
 </head>
 <body>
-<style>
-#gate{position:fixed;inset:0;z-index:50;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke='%233ddc84' stroke-opacity='.16' stroke-width='1.5'%3E%3Cpath d='M0 40H60L80 60H140V120L160 140H240M40 240V180L60 160H100M180 0V40L200 60H240M0 200H20L40 180'/%3E%3Ccircle cx='140' cy='60' r='4'/%3E%3Ccircle cx='100' cy='160' r='4'/%3E%3Ccircle cx='200' cy='60' r='4'/%3E%3Crect x='100' y='88' width='24' height='16'/%3E%3C/g%3E%3C/svg%3E");display:flex;align-items:center;justify-content:center;padding:24px;overflow:hidden}
-#gate.hide{display:none}
-#gate .gc{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-#gate .gc path,#gate .gc rect,#gate .gc circle{fill:none;stroke:#8fae9c;stroke-width:2}
-#gate .gc .tr{stroke:var(--gold);stroke-width:3;stroke-dasharray:8 60;animation:run 2.4s linear infinite}
-#gate form{position:relative;z-index:1;width:min(100%,420px);background:color-mix(in srgb,var(--pan) 92%,transparent);border:1.5px solid var(--ln);border-radius:20px;padding:28px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-#gate h1{font-size:clamp(40px,10vw,56px);margin:0}
-#gate label{display:block;font-weight:700;margin:22px 0 6px}
-#gate input{width:100%;font-size:18px}
-#gate button{width:100%;margin-top:12px;font-size:18px}
-</style>
-<div id="gate" class="hide"><svg class="gc" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M0 120H140L170 150H260L270 130 280 170 290 130 300 170 310 150H400"/><path d="M0 650H110L140 620H230V700H400"/><path d="M60 0V80L90 110"/><rect x="280" y="560" width="70" height="50" rx="3"/><path d="M292 560V546M306 560V546M320 560V546M292 610V624M306 610V624M320 610V624"/><circle cx="170" cy="150" r="5"/><circle cx="140" cy="620" r="5"/><path class="tr" d="M0 120H140L170 150H260L270 130 280 170 290 130 300 170 310 150H400"/><path class="tr" d="M0 650H110L140 620H230V700H400" style="animation-delay:-1.2s"/></svg>
-<form id="gateF" autocomplete="on"><h1>Tech Recall</h1><div style="font-weight:700;color:var(--mu)">Hands-on skills refresher for semiconductor technicians</div><label for="gateName">Enter your name</label><input id="gateName" name="name" placeholder="First and last name" autocomplete="name" maxlength="60"><button class="pri">Enter</button><div id="gateMsg" class="mu" style="margin-top:8px;min-height:1.2em"></div></form></div>
 
 <style>
 header{background:var(--pan);border-bottom:1px solid var(--ln);padding:22px 0 18px;position:relative;overflow:hidden}
@@ -61,7 +47,7 @@ header h1{font-size:clamp(32px,7vw,48px);margin:0}
 <path d="M0 40H120L140 60H220"/><path d="M0 150H90L110 130H180"/><path d="M220 60H250l5-10 10 20 10-20 10 20 5-10H330V30H460"/><path d="M180 130H230V170H460"/><path d="M330 60V110H360"/><rect x="360" y="90" width="60" height="44" rx="3"/><path d="M372 90V78M386 90V78M400 90V78M372 134V146M386 134V146M400 134V146"/><path d="M420 112H460"/><circle cx="220" cy="60" r="5"/><circle cx="180" cy="130" r="5"/><circle cx="330" cy="30" r="5"/><path d="M270 100V120M262 100H278M265 108H275"/><path d="M230 130H262V100"/>
 <path class="tr" d="M0 40H120L140 60H250l5-10 10 20 10-20 10 20 5-10H330V110H360"/><path class="tr" d="M0 150H90L110 130H230V170H460" style="animation-delay:-1.2s"/>
 </svg><div class="wrap">
-<h1>Tech Recall</h1><div style="font-weight:800;font-size:15px;margin-top:2px">Hands-on skills refresher for semiconductor technicians</div><div class="mu" id="hello" style="margin-top:4px"></div>
+<h1>Tech Recall</h1><div style="font-weight:800;font-size:15px;margin-top:2px">Hands-on skills refresher for semiconductor technicians</div>
 <div class="mu" style="color:var(--ink)">See it, try it, say it out loud. Five minutes a day keeps it in reach.</div>
 <div class="st">
 <div><b id="sDue">0</b><span>due today</span></div>
@@ -1940,14 +1926,6 @@ function fabUI(){$('#fabPick').innerHTML=fbO.map(i=>`<li>${FABS[i]}</li>`).join(
 function fabReset(){fbO=[];fbS=shuf(FABS.map((_,i)=>i));fabUI()}
 $('#fabSteps').addEventListener('click',e=>{const b=e.target.closest('button');if(b){fbO.push(+b.dataset.fs);fabUI()}});
 $('#fabReset').addEventListener('click',fabReset);
-
-/* ---------- sign-in gate ---------- */
-function gateHello(){const n=store.get('tr_name','');$('#hello').innerHTML=n?`Signed in as <b>${esc(n)}</b> · <a href="#" id="gateChange" style="color:var(--mag)">not you?</a>`:'';const c=$('#gateChange');if(c)c.addEventListener('click',e=>{e.preventDefault();try{sessionStorage.removeItem('tr_in')}catch(x){}gateShow()});const fn=document.querySelector('#fbF [name=name]');if(fn&&!fn.value)fn.value=n}
-function gateShow(){$('#gate').classList.remove('hide');$('#gateName').value=store.get('tr_name','');setTimeout(()=>$('#gateName').focus(),50)}
-function gateLog(name){if(!FEEDBACK_URL)return;const now=new Date();const d={_subject:'Tech Recall sign-in: '+name,event:'sign-in',name,date:now.toLocaleDateString(),time:now.toLocaleTimeString(),device:(navigator.userAgent||'').slice(0,120),version:APP_VERSION};try{fetch(FEEDBACK_URL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d),keepalive:true}).catch(()=>{})}catch(e){}}
-$('#gateF').addEventListener('submit',e=>{e.preventDefault();const n=$('#gateName').value.trim().replace(/\s+/g,' ');if(n.length<2){$('#gateMsg').textContent='Type your name to continue.';return}
- store.set('tr_name',n);try{sessionStorage.setItem('tr_in','1')}catch(x){}gateLog(n);$('#gate').classList.add('hide');gateHello();window.scrollTo(0,0)});
-(()=>{let inn=false;try{inn=sessionStorage.getItem('tr_in')==='1'}catch(x){}if(!inn)gateShow();gateHello()})();
 
 /* ---------- routing ---------- */
 const VIEWS=['today','drills','build','interview','challenge','sheet','feedback'];
